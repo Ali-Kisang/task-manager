@@ -1,0 +1,7 @@
+from fastapi import APIRouter
+from app.api.v1.endpoints import auth, todos
+
+router = APIRouter(prefix="/api/v1")
+
+router.include_router(auth.router, prefix="/auth")
+router.include_router(todos.router)
